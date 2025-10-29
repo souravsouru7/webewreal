@@ -47,24 +47,24 @@ export default function FAQSection() {
         }}></div>
       </div>
 
-      <div className="relative z-10 h-full flex items-center justify-center px-6 py-16 overflow-y-auto">
+      <div className="relative z-10 h-full flex items-center justify-center px-6 pt-20 pb-8 overflow-y-auto">
         <div className="container mx-auto max-w-4xl my-auto">
           {/* Header */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-6">
             <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.3em] uppercase text-white/60">
               Got Questions?
             </span>
-            <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl font-bold text-white mt-3">
+            <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl font-bold text-white mt-2">
               Frequently Asked Questions
             </h2>
-            <div className="w-20 h-px bg-white mx-auto mt-4"></div>
-            <p className="font-[family-name:var(--font-cormorant)] text-lg text-white/80 mt-4 max-w-2xl mx-auto">
+            <div className="w-20 h-px bg-white mx-auto mt-3"></div>
+            <p className="font-[family-name:var(--font-cormorant)] text-base text-white/80 mt-3 max-w-2xl mx-auto">
               Find answers to common questions about our web design services in the UAE
             </p>
           </div>
 
           {/* FAQ Accordion */}
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {faqs.map((faq, index) => (
               <div
                 key={faq.id}
@@ -77,22 +77,22 @@ export default function FAQSection() {
                 {/* Question Button */}
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left p-5 md:p-6 flex items-center justify-between gap-4 group"
+                  className="w-full text-left p-4 md:p-5 flex items-center justify-between gap-3 group"
                 >
                   {/* Number Badge */}
-                  <div className={`flex-shrink-0 w-10 h-10 border flex items-center justify-center transition-all duration-500 ${
+                  <div className={`flex-shrink-0 w-9 h-9 border flex items-center justify-center transition-all duration-500 ${
                     openIndex === index 
                       ? 'border-white bg-white text-black' 
                       : 'border-white/30 text-white group-hover:border-white'
                   }`}>
-                    <span className="font-[family-name:var(--font-playfair)] text-lg font-bold">
+                    <span className="font-[family-name:var(--font-playfair)] text-base font-bold">
                       {faq.id}
                     </span>
                   </div>
 
                   {/* Question Text */}
                   <div className="flex-1">
-                    <h3 className={`font-[family-name:var(--font-playfair)] text-lg md:text-xl font-bold transition-colors duration-300 ${
+                    <h3 className={`font-[family-name:var(--font-playfair)] text-base md:text-lg font-bold transition-colors duration-300 ${
                       openIndex === index ? 'text-white' : 'text-white/90 group-hover:text-white'
                     }`}>
                       {faq.question}
@@ -117,13 +117,13 @@ export default function FAQSection() {
                 {/* Answer */}
                 <div
                   className={`overflow-hidden transition-all duration-500 ${
-                    openIndex === index ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+                    openIndex === index ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
                   }`}
                 >
-                  <div className="px-5 md:px-6 pb-5 md:pb-6 pt-0">
-                    <div className="pl-14">
-                      <div className="w-full h-px bg-white/20 mb-4"></div>
-                      <p className="font-[family-name:var(--font-cormorant)] text-base text-white/80 leading-relaxed">
+                  <div className="px-4 md:px-5 pb-4 md:pb-5 pt-0">
+                    <div className="pl-12">
+                      <div className="w-full h-px bg-white/20 mb-3"></div>
+                      <p className="font-[family-name:var(--font-cormorant)] text-sm text-white/80 leading-relaxed">
                         {faq.answer}
                       </p>
                     </div>
@@ -139,14 +139,14 @@ export default function FAQSection() {
           </div>
 
           {/* Still Have Questions CTA */}
-          <div className="mt-8 text-center border border-white/20 p-6 hover:border-white transition-colors duration-300">
-            <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white mb-2">
+          <div className="mt-6 text-center border border-white/20 p-5 hover:border-white transition-colors duration-300">
+            <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-white mb-1.5">
               Still Have Questions?
             </h3>
-            <p className="font-[family-name:var(--font-cormorant)] text-base text-white/80 mb-5">
+            <p className="font-[family-name:var(--font-cormorant)] text-sm text-white/80 mb-4">
               Our team is here to help. Get in touch for personalized answers.
             </p>
-            <button className="group relative px-8 py-3 border-2 border-white text-white font-[family-name:var(--font-montserrat)] text-sm font-medium tracking-wider uppercase overflow-hidden transition-all duration-500 hover:text-black">
+            <button className="group relative px-6 py-2.5 border-2 border-white text-white font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-wider uppercase overflow-hidden transition-all duration-500 hover:text-black">
               <span className="relative z-10">Contact Us</span>
               <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
             </button>

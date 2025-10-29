@@ -702,6 +702,7 @@ class InfiniteGridMenu {
     canvas.width = this.atlasSize * cellSize;
     canvas.height = this.atlasSize * cellSize;
 
+    // Revert to the original image loading functionality
     Promise.all(this.items.map(item =>
       new Promise(resolve => {
         const img = new Image();
@@ -930,6 +931,12 @@ export default function InfiniteMenu({ items = [] }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) {
+      console.error('Canvas ref is null');
+      return;
+    }
+
+    console.log('Initializing InfiniteMenu with', items.length, 'items');
     let sketch;
 
     const handleActiveItem = index => {
@@ -937,15 +944,17 @@ export default function InfiniteMenu({ items = [] }) {
       setActiveItem(items[itemIndex]);
     };
 
-    if (canvas) {
+    try {
       sketch = new InfiniteGridMenu(
         canvas,
         items.length ? items : defaultItems,
         handleActiveItem,
         setIsMoving,
-        sk =>
-          sk.run()
+        sk => sk.run()
       );
+      console.log('InfiniteMenu initialized successfully');
+    } catch (error) {
+      console.error('Error initializing InfiniteMenu:', error);
     }
 
     const handleResize = () => {
@@ -972,7 +981,7 @@ export default function InfiniteMenu({ items = [] }) {
   };
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div className="infinite-menu-container">
       <canvas id="infinite-grid-menu-canvas" ref={canvasRef} />
       {activeItem && (
         <>

@@ -50,25 +50,25 @@ export default function PortfolioSection() {
         }}></div>
       </div>
 
-      <div className="relative z-10 h-full flex flex-col px-6 py-16">
+      <div className="relative z-10 h-full flex flex-col px-6 pt-20 pb-8">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.3em] uppercase text-white/60">
             Our Success Stories
           </span>
-          <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl font-bold text-white mt-3">
+          <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl font-bold text-white mt-2">
             Portfolio / Showcase
           </h2>
-          <div className="w-20 h-px bg-white mx-auto mt-4"></div>
-          <p className="font-[family-name:var(--font-cormorant)] text-lg text-white/80 mt-4 max-w-3xl mx-auto">
+          <div className="w-20 h-px bg-white mx-auto mt-3"></div>
+          <p className="font-[family-name:var(--font-cormorant)] text-base text-white/80 mt-3 max-w-3xl mx-auto">
             We have helped businesses across Dubai, Abu Dhabi, and the UAE grow online with websites that deliver results
           </p>
         </div>
 
         {/* Main Content - Split Layout */}
-        <div className="flex-1 flex items-center">
-          <div className="container mx-auto max-w-7xl">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div className="flex-1 flex items-center overflow-hidden">
+          <div className="container mx-auto max-w-6xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
               
               {/* Left Side - Large Featured Image */}
               <div className="relative group">
@@ -93,11 +93,11 @@ export default function PortfolioSection() {
                   </div>
 
                   {/* Bottom Content */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-white mb-2">
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white mb-1.5">
                       {portfolioItems[activeItem].title}
                     </h3>
-                    <p className="font-[family-name:var(--font-cormorant)] text-base text-white/90">
+                    <p className="font-[family-name:var(--font-cormorant)] text-sm text-white/90">
                       {portfolioItems[activeItem].description}
                     </p>
                   </div>
@@ -108,28 +108,28 @@ export default function PortfolioSection() {
                 </div>
 
                 {/* Metrics Bar */}
-                <div className="grid grid-cols-3 gap-3 mt-4">
-                  <div className="border border-white/20 p-3 text-center hover:border-white transition-colors duration-300">
-                    <div className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white">
+                <div className="grid grid-cols-3 gap-2 mt-3">
+                  <div className="border border-white/20 p-2.5 text-center hover:border-white transition-colors duration-300">
+                    <div className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white">
                       {portfolioItems[activeItem].metrics.visits}
                     </div>
-                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-1">
+                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-0.5">
                       Monthly Visits
                     </div>
                   </div>
-                  <div className="border border-white/20 p-3 text-center hover:border-white transition-colors duration-300">
-                    <div className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white">
+                  <div className="border border-white/20 p-2.5 text-center hover:border-white transition-colors duration-300">
+                    <div className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white">
                       {portfolioItems[activeItem].metrics.conversion}
                     </div>
-                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-1">
+                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-0.5">
                       Conversion Rate
                     </div>
                   </div>
-                  <div className="border border-white/20 p-3 text-center hover:border-white transition-colors duration-300">
-                    <div className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white">
+                  <div className="border border-white/20 p-2.5 text-center hover:border-white transition-colors duration-300">
+                    <div className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white">
                       {portfolioItems[activeItem].metrics.growth}
                     </div>
-                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-1">
+                    <div className="font-[family-name:var(--font-montserrat)] text-xs text-white/60 mt-0.5">
                       Growth Rate
                     </div>
                   </div>
@@ -137,7 +137,7 @@ export default function PortfolioSection() {
               </div>
 
               {/* Right Side - Project Grid */}
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {portfolioItems.map((item, index) => (
                   <div
                     key={item.id}
@@ -148,9 +148,9 @@ export default function PortfolioSection() {
                         : 'border-white/20 hover:border-white/50'
                     }`}
                   >
-                    <div className="flex items-center gap-4 p-4">
+                    <div className="flex items-center gap-3 p-3">
                       {/* Thumbnail */}
-                      <div className="flex-shrink-0 w-20 h-20 border border-white/30 overflow-hidden">
+                      <div className="flex-shrink-0 w-16 h-16 border border-white/30 overflow-hidden">
                         <div 
                           className="w-full h-full bg-cover bg-center transition-transform duration-500 hover:scale-110"
                           style={{ 
@@ -170,7 +170,7 @@ export default function PortfolioSection() {
                             <div className="w-8 h-px bg-white"></div>
                           )}
                         </div>
-                        <h4 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-white mb-0.5 truncate">
+                        <h4 className="font-[family-name:var(--font-playfair)] text-base font-bold text-white mb-0.5 truncate">
                           {item.title}
                         </h4>
                         <p className="font-[family-name:var(--font-cormorant)] text-sm text-white/70 line-clamp-1">
@@ -180,7 +180,7 @@ export default function PortfolioSection() {
 
                       {/* Number */}
                       <div className="flex-shrink-0 opacity-20">
-                        <span className="font-[family-name:var(--font-playfair)] text-4xl font-bold text-white">
+                        <span className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-white">
                           {item.id}
                         </span>
                       </div>

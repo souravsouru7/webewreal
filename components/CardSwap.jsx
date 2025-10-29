@@ -73,10 +73,56 @@ const CardSwap = ({
   const intervalRef = useRef();
   const container = useRef(null);
 
+  // Responsive values based on screen size
+  const responsiveConfig = useRef({
+    width,
+    height,
+    cardDistance,
+    verticalDistance
+  });
+
+  useEffect(() => {
+    const updateResponsiveConfig = () => {
+      const screenWidth = window.innerWidth;
+      
+      if (screenWidth <= 480) {
+        // Mobile phones
+        responsiveConfig.current = {
+          width: Math.min(width * 0.6, screenWidth - 40),
+          height: height * 0.6,
+          cardDistance: cardDistance * 0.4,
+          verticalDistance: verticalDistance * 0.4
+        };
+      } else if (screenWidth <= 768) {
+        // Tablets
+        responsiveConfig.current = {
+          width: Math.min(width * 0.75, screenWidth - 60),
+          height: height * 0.75,
+          cardDistance: cardDistance * 0.6,
+          verticalDistance: verticalDistance * 0.6
+        };
+      } else {
+        // Desktop
+        responsiveConfig.current = {
+          width,
+          height,
+          cardDistance,
+          verticalDistance
+        };
+      }
+    };
+
+    updateResponsiveConfig();
+    window.addEventListener('resize', updateResponsiveConfig);
+
+    return () => window.removeEventListener('resize', updateResponsiveConfig);
+  }, [width, height, cardDistance, verticalDistance]);
+
   useEffect(() => {
     const total = refs.length;
+    const { cardDistance: cd, verticalDistance: vd } = responsiveConfig.current;
     refs.forEach(
-      (r, i) => placeNow(r.current, makeSlot(i, cardDistance, verticalDistance, total), skewAmount)
+      (r, i) => placeNow(r.current, makeSlot(i, cd, vd, total), skewAmount)
     );
 
     const swap = () => {
@@ -96,7 +142,7 @@ const CardSwap = ({
       tl.addLabel('promote', `-=${config.durDrop * config.promoteOverlap}`);
       rest.forEach((idx, i) => {
         const el = refs[idx].current;
-        const slot = makeSlot(i, cardDistance, verticalDistance, refs.length);
+        const slot = makeSlot(i, cd, vd, refs.length);
         tl.set(el, { zIndex: slot.zIndex }, 'promote');
         tl.to(el, {
           x: slot.x,
@@ -107,7 +153,7 @@ const CardSwap = ({
         }, `promote+=${i * 0.15}`);
       });
 
-      const backSlot = makeSlot(refs.length - 1, cardDistance, verticalDistance, refs.length);
+      const backSlot = makeSlot(refs.length - 1, cd, vd, refs.length);
       tl.addLabel('return', `promote+=${config.durMove * config.returnDelay}`);
       tl.call(() => {
         gsap.set(elFront, { zIndex: backSlot.zIndex });
@@ -150,21 +196,23 @@ const CardSwap = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing]);
 
-  const rendered = childArr.map((child, i) =>
-    isValidElement(child)
+  const rendered = childArr.map((child, i) => {
+    const { width: w, height: h } = responsiveConfig.current;
+    return isValidElement(child)
       ? cloneElement(child, {
           key: i,
           ref: refs[i],
-          style: { width, height, ...(child.props.style ?? {}) },
+          style: { width: w, height: h, ...(child.props.style ?? {}) },
           onClick: e => {
             child.props.onClick?.(e);
             onCardClick?.(i);
           }
         })
-      : child);
+      : child;
+  });
 
   return (
-    <div ref={container} className="card-swap-container" style={{ width, height }}>
+    <div ref={container} className="card-swap-container" style={{ width: responsiveConfig.current.width, height: responsiveConfig.current.height }}>
       {rendered}
     </div>
   );

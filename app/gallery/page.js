@@ -6,57 +6,57 @@ import InfiniteMenu from '@/components/InfiniteMenu';
 export default function GalleryPage() {
   const menuItems = [
     { 
-      image: 'https://images.unsplash.com/photo-1661956602116-aa6865609028?w=900&h=900&fit=crop',
-      title: 'E-Commerce Platform',
-      description: 'Modern online store with seamless checkout experience',
-      link: '#'
-    },
-    { 
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 004645.png',
       title: 'Corporate Website',
-      description: 'Professional corporate presence with lead generation',
-      link: '#'
+      description: 'Professional business presence with modern design',
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 005243.png',
+      title: 'E-Commerce Platform',
+      description: 'Full-featured online store with payment integration',
+      link: 'https://google.com/'
+    },
+    { 
+      image: '/Screenshot 2025-10-14 005740.png',
       title: 'Real Estate Portal',
-      description: 'Property listings with advanced search functionality',
-      link: '#'
+      description: 'Property listings with advanced search',
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&h=900&fit=crop',
-      title: 'Restaurant Chain',
-      description: 'Online ordering system with table reservations',
-      link: '#'
+      image: '/Screenshot 2025-10-14 013453.png',
+      title: 'Restaurant Website',
+      description: 'Online ordering and table reservations',
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 104701.png',
       title: 'Medical Clinic',
-      description: 'Healthcare website with appointment booking',
-      link: '#'
+      description: 'Healthcare services with appointment booking',
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1558769132-cb1aea48f9d?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 105547.png',
       title: 'Fashion Boutique',
       description: 'Luxury fashion e-commerce with style guides',
-      link: '#'
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 105655.png',
       title: 'Tech Startup',
       description: 'Innovative SaaS platform landing page',
-      link: '#'
+      link: 'https://google.com/'
     },
     { 
-      image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=900&fit=crop',
+      image: '/Screenshot 2025-10-14 111735.png',
       title: 'Fitness Center',
-      description: 'Gym and wellness center with class bookings',
-      link: '#'
-    },
+      description: 'Gym and wellness with class bookings',
+      link: 'https://google.com/'
+    }
   ];
 
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-black overflow-hidden">
       <Navbar />
       
       {/* Animated Grid Background */}
@@ -68,7 +68,7 @@ export default function GalleryPage() {
       </div>
 
       {/* Header */}
-      <div className="relative z-10 pt-32 pb-16 px-6 text-center">
+      <div className="relative z-10 pt-32 pb-12 px-6 text-center">
         <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.3em] uppercase text-white/60">
           Our Work
         </span>
@@ -82,8 +82,10 @@ export default function GalleryPage() {
       </div>
 
       {/* InfiniteMenu Component */}
-      <div className="relative z-10" style={{ width: '100%', height: '600px' }}>
-        <InfiniteMenu items={menuItems} />
+      <div className="relative z-10 w-full px-6 pb-16">
+        <div className="max-w-7xl mx-auto" style={{ height: '600px', position: 'relative' }}>
+          <InfiniteMenu items={menuItems} />
+        </div>
       </div>
     </main>
   );

@@ -44,22 +44,22 @@ export default function WhyChooseSection() {
         }}></div>
       </div>
 
-      {/* Content Container */}
-      <div className="relative z-10 h-full flex items-center justify-center px-6 py-20">
-        <div className="container mx-auto max-w-7xl">
+      {/* Content Container - Added top padding to avoid navbar */}
+      <div className="relative z-10 h-full flex items-center justify-center px-6 pt-24 pb-12">
+        <div className="container mx-auto max-w-6xl">
           {/* Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-[0.3em] uppercase text-white/60">
               Our Advantages
             </span>
-            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl font-bold text-white mt-4">
+            <h2 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-bold text-white mt-3">
               Why Choose <span className="text-white">EWBEW</span>?
             </h2>
-            <div className="w-20 h-px bg-white mx-auto mt-6"></div>
+            <div className="w-20 h-px bg-white mx-auto mt-4"></div>
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {features.map((feature, index) => (
               <div
                 key={feature.id}
@@ -75,11 +75,11 @@ export default function WhyChooseSection() {
                 <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-white opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-white opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 
-                <div className="relative p-8 flex flex-col items-center text-center h-full min-h-[280px]">
+                <div className="relative p-6 flex flex-col items-center text-center h-full min-h-[240px]">
                   {/* Icon */}
-                  <div className="mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                  <div className="mb-4 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                     <svg 
-                      className="w-16 h-16 text-white stroke-2" 
+                      className="w-12 h-12 text-white stroke-2" 
                       fill="none" 
                       stroke="currentColor" 
                       viewBox="0 0 24 24"
@@ -89,18 +89,18 @@ export default function WhyChooseSection() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white mb-3 leading-tight">
+                  <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white mb-2 leading-tight">
                     {feature.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="font-[family-name:var(--font-cormorant)] text-lg text-white/80 leading-relaxed">
+                  <p className="font-[family-name:var(--font-cormorant)] text-base text-white/80 leading-relaxed">
                     {feature.description}
                   </p>
 
                   {/* Number Badge */}
-                  <div className="absolute bottom-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
-                    <span className="font-[family-name:var(--font-playfair)] text-6xl font-bold text-white">
+                  <div className="absolute bottom-3 right-3 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+                    <span className="font-[family-name:var(--font-playfair)] text-5xl font-bold text-white">
                       {feature.id}
                     </span>
                   </div>
